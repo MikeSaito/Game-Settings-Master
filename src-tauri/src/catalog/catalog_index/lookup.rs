@@ -56,8 +56,5 @@ pub(crate) fn lookup_entry<'a>(
 }
 
 pub(crate) fn should_include_catalog_entry(entry: &ParameterCatalogEntry, is_ue4: bool) -> bool {
-    if is_ue4 && is_ue5_only_catalog_key(&entry.key) {
-        return false;
-    }
-    true
+    !(is_ue4 && is_ue5_only_catalog_key(&entry.key))
 }
